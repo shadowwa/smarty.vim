@@ -62,7 +62,7 @@ jobs:
           echo "SELECTEDEDITOR=${EDITORVERSION%%-*}" >> $GITHUB_ENV
           echo "SELECTEDVERSION=${EDITORVERSION##*-}" >> $GITHUB_ENV
       - name: Install ncurses
-        run: sudo apt-get install libncurses-dev
+        run: sudo apt-get install terminfo
       - name: Setup ${{ matrix.editor }}
         uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
         id: vim
