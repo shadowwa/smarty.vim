@@ -88,7 +88,7 @@ Execute (html_image tag):
 ############################################
 
 Given smarty (html_options tag):
-  {html_options name='foo' options=$my_options selected=$selected}
+  {html_options name='foo' options=$my_options selected=$selected id=$element_id class=$class_name}
 
 Execute (html_options tag):
   AssertEqual 'smartySTags', SyntaxOf('html_options')
@@ -98,6 +98,8 @@ Execute (html_options tag):
   AssertEqual 'smartyVariable', SyntaxOf('my_options')
   AssertEqual 'smartyProperty', SyntaxOf('selected=')
   AssertEqual 'smartyVariable', SyntaxOf('[$]\zsselected')
+  AssertEqual 'smartyProperty', SyntaxOf('id=')
+  AssertEqual 'smartyProperty', SyntaxOf('class=')
 
 ############################################
 
