@@ -28,7 +28,7 @@ jobs:
         run: pip install --pre vim-vint
       - name: Lint vimscript files
         run: vint --warning --enable-neovim ./ftdetect ./ftplugin ./indent ./syntax
-      - uses: lunarmodules/luacheck@cc089e3f65acdd1ef8716cc73a3eca24a6b845e4 # v1
+      - uses: lunarmodules/luacheck@cc089e3f65acdd1ef8716cc73a3eca24a6b845e4 # v1.2.0
       - name: Lint shell scripts
         uses: ludeeus/action-shellcheck@00b27aa7cb85167568cb48a3838b75f4265f2bca # master
       - name: Lint Markdown files
@@ -61,8 +61,10 @@ jobs:
         run: |
           echo "SELECTEDEDITOR=${EDITORVERSION%%-*}" >> $GITHUB_ENV
           echo "SELECTEDVERSION=${EDITORVERSION##*-}" >> $GITHUB_ENV
+      - name: Install ncurses
+        run: sudo apt-get install libncurses-dev
       - name: Setup ${{ matrix.editor }}
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
+        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
         id: vim
         with:
           neovim: ${{ env.SELECTEDEDITOR == 'nvim' }}
