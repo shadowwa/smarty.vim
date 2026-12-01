@@ -35,7 +35,7 @@ jobs:
         uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 #v25.0.0
 
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     strategy:
       fail-fast: false
@@ -61,8 +61,6 @@ jobs:
         run: |
           echo "SELECTEDEDITOR=${EDITORVERSION%%-*}" >> $GITHUB_ENV
           echo "SELECTEDVERSION=${EDITORVERSION##*-}" >> $GITHUB_ENV
-      - name: Install ncurses
-        run: sudo apt-get install terminfo
       - name: Setup ${{ matrix.editor }}
         uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
         id: vim
